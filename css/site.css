@@ -63,7 +63,7 @@ section.demo,section.what{background:var(--soft)}
 .handle{position:absolute;top:0;bottom:0;left:var(--x);width:3px;margin-left:-1.5px;background:#fff;box-shadow:0 0 12px #0005;pointer-events:none}
 .handle svg{position:absolute;top:50%;left:50%;width:52px;height:52px;margin:-26px;background:#fff;border-radius:50%;padding:13px;box-shadow:0 4px 18px #0004;fill:none;stroke:#1d1d1f;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 #bar{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
-#bar:focus-visible{opacity:1;background:none;appearance:none;outline-offset:-4px;border-radius:26px}
+.ba:has(:focus-visible){outline:3px solid #0071e399;outline-offset:3px}
 @media(max-width:700px){.n-nav span{display:none}.n-main{grid-template-columns:1fr}.n-main>div,.n-main svg{grid-column:1;grid-row:1}.n-main>div{align-self:start;width:62%;padding-top:14px}.n-main svg{width:66%;justify-self:end;align-self:end;height:74%;margin-right:-6%}.n-row span:nth-child(3){display:none}.n-row{grid-template-columns:1fr 1fr}.o-n{font-size:13px}.o-b{font-size:16px}}
 
 .bento{display:grid;grid-template-columns:repeat(6,1fr);gap:18px;margin-top:clamp(30px,4vw,52px)}
