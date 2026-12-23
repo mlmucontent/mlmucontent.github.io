@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>mlmucontent – websites for small businesses</title>
+<meta name="claude:search" content="Sales website of mlmucontent, a studio that builds and improves websites for small businesses. Visitors try interactive demos for a restaurant, nail salon, barbershop, car repair shop and guesthouse, each from the customer’s and the owner’s side. Light, minimal look with large type and phone mock-ups.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="We build and improve websites for small businesses. Try how a customer would order from you and what you would see.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="A website your customers can actually order from">
+<meta property="og:description" content="Try a live demo for a restaurant, nail salon, barbershop, car repair shop or guesthouse.">
+<meta property="og:locale" content="en_GB">
+<meta name="theme-color" content="#ffffff">
+<link rel="alternate" hreflang="sk" href="index.html">
+<link rel="alternate" hreflang="en" href="en.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231d1d1f'/%3E%3Cpath d='M7 22V11l5 6 4-6 4 6 5-6v11' fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/demo.css">
+</head>
+<body>
+<a class="skip" href="#ukazka">Skip to the demo</a>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#top">mlmucontent</a>
+    <nav aria-label="Main navigation">
+      <a href="#ukazka">Demo</a>
+      <a href="#uprava">Improve a website</a>
+      <a href="#sluzby">What we do</a>
+      <a href="#otazky">Questions</a>
+    </nav>
+    <a class="lang" id="lang" href="index.html" hreflang="sk" lang="sk" aria-label="Slovenská verzia">SK</a>
+    <a class="btn sm" href="#zaujem">Get in touch</a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <h1>A website your customers can actually order from.</h1>
+    <p>We make websites for small businesses. Built from scratch, or we fix the one you already have.</p>
+    <div class="cta">
+      <a class="btn" href="#ukazka">Try the demo</a>
+      <a class="link" href="#zaujem">Get in touch</a>
+    </div>
+  </div>
+  <div class="lineup" id="lineup" aria-label="Demos by type of business"></div>
+</section>
+
+<section class="demo" id="ukazka">
+  <div class="wrap">
+    <h2>One website, two views.</h2>
+    <p class="lead">Pick a type of business and order or book as a customer. You’ll see right away what reaches the owner.</p>
+    <div class="types" id="types" role="group" aria-label="Type of business"></div>
+    <div class="views" id="views" role="group" aria-label="View">
+      <button data-view="c" aria-pressed="true">Customer</button>
+      <button data-view="o" aria-pressed="false">Owner<i id="dot" hidden></i></button>
+    </div>
+    <div class="stage" id="stage" data-view="c">
+      <div class="side cust">
+        <p class="cap"><b>What the customer sees</b><span>on their phone</span></p>
+        <div class="phone"><div class="isl"></div><div class="scr" id="cust"></div><div class="bar" id="cbar"></div></div>
+      </div>
+      <div class="side own">
+        <p class="cap"><b>What you see</b><span>on a computer or phone</span></p>
+        <div class="win"><div class="wbar"><i></i><i></i><i></i><span id="wtitle"></span></div><div class="wscr" id="own"></div></div>
+      </div>
+    </div>
+    <div class="under">
+      <p id="hint" aria-live="polite"></p>
+      <button class="link" id="reset">Start over</button>
+    </div>
+    <p class="note">The businesses, names and orders in the demo are made up. Nothing is sent anywhere.</p>
+  </div>
+</section>
+
+<section class="fix" id="uprava">
+  <div class="wrap">
+    <h2>You have a website. But nobody can order on it.</h2>
+    <p class="lead">There’s no need to start from zero. We take what you have, give it a new look and add ordering. Drag to compare.</p>
+    <div class="ba" id="ba">
+      <div class="pg new" aria-hidden="true">
+        <div class="n-nav"><b>Daisy Flowers</b><span>Bouquets</span><span>Weddings</span><span>Contact</span><em>Order</em></div>
+        <div class="n-main">
+          <div><strong>A fresh bouquet, delivered today.</strong><p>Choose, pay and we’ll bring it over.</p><em>Choose a bouquet</em></div>
+          <svg viewBox="0 0 300 300" id="bouquet"></svg>
+        </div>
+        <div class="n-row"><span>Peonies<b>€24</b></span><span>Wildflowers<b>€18</b></span><span>Roses<b>€29</b></span></div>
+      </div>
+      <div class="pg old" aria-hidden="true">
+        <div class="o-h">*** DAISY FLOWERS ***</div>
+        <div class="o-n"><u>Home</u> | <u>About us</u> | <u>Photo gallery</u> | <u>Price list (PDF)</u> | <u>Contact</u></div>
+        <div class="o-b"><h4>Welcome to our website!</h4><p>We are a flower shop with a long tradition. We offer cut flowers, bouquets, wreaths and more.</p><p><b>Orders are taken by phone only, on working days from 8:00 to 15:00.</b></p><p>Download the current price list <u>HERE</u>.</p><p class="o-c">This site is best viewed at 1024 × 768</p></div>
+      </div>
+      <span class="tag l">Before</span><span class="tag r">After</span>
+      <div class="handle" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></div>
+      <input type="range" id="bar" min="0" max="100" value="52" aria-label="Compare the old and new website">
+    </div>
+  </div>
+</section>
+
+<section class="what" id="sluzby">
+  <div class="wrap">
+    <h2>What we’ll do for you.</h2>
+    <div class="bento">
+      <article class="b1"><div><h3>A new website from scratch</h3><p>Designed for your business, with your photos, prices and texts. We’ll help you write them.</p></div><img src="img/rest.jpg" alt="A set table in a restaurant" loading="lazy"></article>
+      <article class="b2"><h3>Bookings without phone calls</h3><p>Customers pick a free time themselves, even at eleven at night.</p><div class="slots" aria-hidden="true"><span>9:00</span><span class="x">10:00</span><span class="on">11:00</span><span>13:00</span><span class="x">14:00</span><span>15:00</span></div></article>
+      <article class="b3"><h3>Orders and delivery</h3><p>Menu, basket and order status. Switch off a sold-out dish with one tap.</p><div class="mini" aria-hidden="true"><img src="img/pizza.jpg" alt="" loading="lazy"><span>Pizza Margherita<small>available</small></span><i class="sw on"></i></div></article>
+      <article class="b4"><h3>Improving your current website</h3><p>A new look, a proper mobile version, ordering or a contact form added.</p></article>
+      <article class="b5"><h3>Visibility on Google</h3><p>We set up your name, address, opening hours and services so the search engine understands them.</p></article>
+      <article class="b6"><h3>Changes after launch</h3><p>New prices, a seasonal menu, holidays. Write to us and we’ll update it.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="price">
+  <div class="wrap">
+    <h2>A good website doesn’t have to cost thousands.</h2>
+    <p>We work for small businesses, and our prices reflect that. You get one fixed price before we start.</p>
+    <ol>
+      <li><h3>You write to us</h3><p>A few sentences about what you do and what your website is missing.</p></li>
+      <li><h3>You get a design and a price</h3><p>You’ll see how your website would look and what it will cost.</p></li>
+      <li><h3>We launch it</h3><p>Once you approve it, we put it online and show you how to use it.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="want" id="zaujem">
+  <div class="wrap">
+    <div class="wl">
+      <h2>Put your website together.</h2>
+      <p class="lead">Tap what you need. We’ll turn it into a message for you to send us.</p>
+    </div>
+    <form id="form">
+      <fieldset><legend>What is your business?</legend><div class="chips" id="f-type"></div></fieldset>
+      <fieldset><legend>Do you have a website?</legend><div class="chips" id="f-web"></div></fieldset>
+      <fieldset><legend>What should it do?</legend><div class="chips" id="f-need"></div></fieldset>
+      <div class="two">
+        <label>Business name<input id="f-name" autocomplete="organization" maxlength="80"></label>
+        <label>Phone or email<input id="f-contact" autocomplete="email" maxlength="80"></label>
+      </div>
+      <div class="msg"><p id="msg"></p></div>
+      <div class="cta"><button class="btn" id="send" type="submit">Copy message</button><span id="sent" role="status">Then paste it as a reply to our email.</span></div>
+    </form>
+  </div>
+</section>
+
+<section class="faq" id="otazky">
+  <div class="wrap">
+    <h2>Common questions</h2>
+    <div>
+      <details><summary>How much will it cost?</summary><p>It depends on what the website should do. A simple page costs less than one with ordering. You always know the price in advance, and we keep it within reach of a small business.</p></details>
+      <details><summary>I already have a website. Do I have to throw it away?</summary><p>No. First we look at what can be kept. Often a new look plus ordering or booking is enough. You keep your domain.</p></details>
+      <details><summary>I’m not good with computers. Will I manage?</summary><p>Yes. The owner’s view in the demo above is what you would work with. Accepting an order means tapping one button.</p></details>
+      <details><summary>I have no photos or texts.</summary><p>We’ll prepare the texts with you. Photos from a good phone are fine, and we’ll advise what to shoot. Until you have them, we use freely available ones.</p></details>
+      <details><summary>What if my type of business isn’t in the demo?</summary><p>No problem. Orders, bookings, requests and stays can be adapted to almost anyone, from a florist to a massage therapist. Tell us what you do.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><b>mlmucontent</b><span>Websites for small businesses</span><a href="#ukazka">Demo</a><a href="#zaujem">Get in touch</a></div></footer>
+
+<div class="toast" id="toast" role="status" hidden><span></span><button></button></div>
+<script src="js/demo.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>

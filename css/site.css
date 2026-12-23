@@ -99,3 +99,6 @@ details p{color:var(--mut);padding:0 44px 24px 0;max-width:38em}
 @media(max-width:860px){.faq .wrap{grid-template-columns:1fr}}
 footer{background:var(--soft);border-top:1px solid var(--line);padding:26px 0;font-size:14px;color:var(--mut)}footer .wrap{display:flex;flex-wrap:wrap;gap:6px 26px;align-items:center}footer b{color:var(--ink)}footer span{flex:1 1 240px}footer a{padding:12px 0}
 @media(prefers-reduced-motion:reduce){*,::before,::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+.lang{color:#424245;font-size:14px;font-weight:550;min-width:44px;min-height:44px;display:grid;place-items:center;border-radius:99px}.lang:hover{color:#000}
+.nav .lang{margin-right:-18px}
+@media(max-width:760px){.nav .wrap{gap:20px}}

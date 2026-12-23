@@ -4,12 +4,14 @@ const CONTACT_EMAIL = '';
 // Telefóny v úvode
 $('#lineup').innerHTML = ['autoservis', 'nechty', 'restauracia', 'barber', 'penzion'].map((id, i) => {
   const d = DEMOS[id];
-  return `<a class="lp" href="#${id}" style="--i:${Math.abs(i - 2)}" aria-label="Ukážka: ${d.label}"><span><img src="img/${d.hero}.jpg" alt=""><b>${d.head}</b><small>${d.name}</small><em>${d.cta}</em></span></a>`;
+  return `<a class="lp" href="#${id}" style="--i:${Math.abs(i - 2)}" aria-label="${t('Ukážka', 'Demo')}: ${d.label}"><span><img src="img/${d.hero}.jpg" alt=""><b>${d.head}</b><small>${d.name}</small><em>${d.cta}</em></span></a>`;
 }).join('');
 
-// Priamy odkaz na odvetvie: …/#nechty alebo …/?typ=nechty
+// Priamy odkaz na odvetvie: …/#nechty alebo …/en#nails (funguje aj ?typ=nechty)
+const ALIAS = {restaurant: 'restauracia', nails: 'nechty', garage: 'autoservis', guesthouse: 'penzion'};
 function route(first) {
-  const id = location.hash.slice(1) || (first && new URLSearchParams(location.search).get('typ'));
+  let id = location.hash.slice(1) || (first && new URLSearchParams(location.search).get('typ'));
+  id = ALIAS[id] || id;
   if (DEMOS[id]) { pick(id); fType(id); $('#ukazka').scrollIntoView(); }
 }
 
@@ -23,15 +25,18 @@ $('#bar').oninput = e => $('#ba').style.setProperty('--x', e.target.value + '%')
 }
 
 // Poskladanie správy
-const F = {type: 'Reštaurácia', web: 'Nie, chcem prvý', need: new Set(['Online objednávky'])};
+const F = {type: t('Reštaurácia', 'Restaurant'), web: t('Nie, chcem prvý', 'No, this is my first'), need: new Set([t('Online objednávky', 'Online orders')])};
 const OPT = {
-  type: ['Reštaurácia', 'Nechtové štúdio', 'Barbershop', 'Autoservis', 'Penzión', 'Obchod', 'Iné'],
-  web: ['Nie, chcem prvý', 'Áno, treba ho vylepšiť', 'Áno, ale nedá sa cez neho objednať'],
-  need: ['Online objednávky', 'Rezervácie termínov', 'Cenník alebo menu', 'Fotogaléria', 'Kontaktný formulár', 'Viac jazykov', 'Neviem, poraďte mi']
+  type: [t('Reštaurácia', 'Restaurant'), t('Nechtové štúdio', 'Nail salon'), 'Barbershop', t('Autoservis', 'Car repair'), t('Penzión', 'Guesthouse'), t('Obchod', 'Shop'), t('Iné', 'Other')],
+  web: [t('Nie, chcem prvý', 'No, this is my first'), t('Áno, treba ho vylepšiť', 'Yes, it needs improving'), t('Áno, ale nedá sa cez neho objednať', 'Yes, but nobody can order on it')],
+  need: [t('Online objednávky', 'Online orders'), t('Rezervácie termínov', 'Bookings'), t('Cenník alebo menu', 'Price list or menu'), t('Fotogaléria', 'Photo gallery'), t('Kontaktný formulár', 'Contact form'), t('Viac jazykov', 'More languages'), t('Neviem, poraďte mi', 'Not sure, advise me')]
 };
 function text() {
   const n = $('#f-name').value.trim(), c = $('#f-contact').value.trim();
-  return `Dobrý deň,\nmám záujem o web.\n\nPodnik: ${n ? n + ' (' + F.type.toLowerCase() + ')' : F.type}\nMám už web: ${F.web}\nPotrebujem: ${[...F.need].join(', ') || 'poradiť'}${c ? '\nKontakt: ' + c : ''}`;
+  const type = n ? n + ' (' + F.type.toLowerCase() + ')' : F.type, need = [...F.need].join(', ');
+  return EN
+    ? `Hello,\nI’m interested in a website.\n\nBusiness: ${type}\nExisting website: ${F.web}\nI need: ${need || 'advice'}${c ? '\nContact: ' + c : ''}`
+    : `Dobrý deň,\nmám záujem o web.\n\nPodnik: ${type}\nMám už web: ${F.web}\nPotrebujem: ${need || 'poradiť'}${c ? '\nKontakt: ' + c : ''}`;
 }
 function form() {
   for (const k in OPT) $('#f-' + k).innerHTML = OPT[k].map(o => `<button type="button" data-k="${k}" data-o="${o}" aria-pressed="${k === 'need' ? F.need.has(o) : F[k] === o}">${o}</button>`).join('');
@@ -39,7 +44,7 @@ function form() {
 }
 function fType(id) {
   F.type = DEMOS[id].label;
-  F.need = new Set([id === 'restauracia' ? 'Online objednávky' : id === 'autoservis' ? 'Kontaktný formulár' : 'Rezervácie termínov']);
+  F.need = new Set([id === 'restauracia' ? t('Online objednávky', 'Online orders') : id === 'autoservis' ? t('Kontaktný formulár', 'Contact form') : t('Rezervácie termínov', 'Bookings')]);
   form();
 }
 $('#form').onclick = e => {
@@ -51,11 +56,13 @@ $('#form').onclick = e => {
 $('#form').oninput = () => $('#msg').textContent = text();
 $('#form').onsubmit = async e => {
   e.preventDefault();
-  if (CONTACT_EMAIL) { location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Záujem o web')}&body=${encodeURIComponent(text())}`; return; }
-  try { await navigator.clipboard.writeText(text()); $('#sent').textContent = 'Skopírované. Vložte ju ako odpoveď na náš e-mail.'; }
-  catch { getSelection().selectAllChildren($('#msg')); $('#sent').textContent = 'Správa je označená, skopírujte ju a pošlite nám.'; }
+  if (CONTACT_EMAIL) { location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(t('Záujem o web', 'Website enquiry'))}&body=${encodeURIComponent(text())}`; return; }
+  try { await navigator.clipboard.writeText(text()); $('#sent').textContent = t('Skopírované. Vložte ju ako odpoveď na náš e-mail.', 'Copied. Paste it as a reply to our email.'); }
+  catch { getSelection().selectAllChildren($('#msg')); $('#sent').textContent = t('Správa je označená, skopírujte ju a pošlite nám.', 'The message is selected. Copy it and send it to us.'); }
 };
-if (CONTACT_EMAIL) { $('#send').textContent = 'Poslať e-mailom'; $('#sent').textContent = 'alebo nám napíšte na ' + CONTACT_EMAIL; }
+if (CONTACT_EMAIL) { $('#send').textContent = t('Poslať e-mailom', 'Send by email'); $('#sent').textContent = t('alebo nám napíšte na ', 'or write to us at ') + CONTACT_EMAIL; }
 
 form(); pick('restauracia'); route(true);
 addEventListener('hashchange', () => route());
+// Prepnutie jazyka zachová vybraný typ podniku
+$('#lang').onclick = e => { e.currentTarget.hash = cur; };
