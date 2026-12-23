@@ -1,0 +1,61 @@
+// Kam má prísť dopyt. Keď je e-mail vyplnený, tlačidlo otvorí pripravený e-mail; inak správu skopíruje.
+const CONTACT_EMAIL = '';
+
+// Telefóny v úvode
+$('#lineup').innerHTML = ['autoservis', 'nechty', 'restauracia', 'barber', 'penzion'].map((id, i) => {
+  const d = DEMOS[id];
+  return `<a class="lp" href="#${id}" style="--i:${Math.abs(i - 2)}" aria-label="Ukážka: ${d.label}"><span><img src="img/${d.hero}.jpg" alt=""><b>${d.head}</b><small>${d.name}</small><em>${d.cta}</em></span></a>`;
+}).join('');
+
+// Priamy odkaz na odvetvie: …/#nechty alebo …/?typ=nechty
+function route(first) {
+  const id = location.hash.slice(1) || (first && new URLSearchParams(location.search).get('typ'));
+  if (DEMOS[id]) { pick(id); fType(id); $('#ukazka').scrollIntoView(); }
+}
+
+// Porovnanie pred a po
+$('#bar').oninput = e => $('#ba').style.setProperty('--x', e.target.value + '%');
+{
+  const fl = (x, y, r, c, c2, n = 9) => `<g transform="translate(${x} ${y})">${[...Array(n)].map((_, i) => `<ellipse rx="${r * .36}" ry="${r * .62}" cy="${-r * .52}" fill="${i % 2 ? c : c2}" transform="rotate(${i * 360 / n})"/>`).join('')}<circle r="${r * .3}" fill="#f3c25b"/></g>`;
+  const stem = (x, y) => `<path d="M${x} ${y}Q${(x + 150) / 2} 190 150 262" stroke="#4d7a53" stroke-width="5" fill="none"/>`;
+  const F = [[72,112,36,'#e27a98','#d45f82'],[228,104,38,'#fff','#f3dbe2'],[150,62,42,'#c43a63','#b12a53'],[108,164,38,'#fff','#f6e2e8'],[196,164,40,'#e27a98','#d45f82'],[150,122,44,'#f0a3b6','#e78ca4']];
+  $('#bouquet').innerHTML = F.map(f => stem(f[0], f[1])).join('') + '<path d="M40 150Q30 110 52 84Q74 120 62 158ZM262 150Q274 106 250 76Q230 112 240 156Z" fill="#6f9c74"/>' + F.map(f => fl(...f)).join('') + '<path d="M84 196Q150 232 216 196L172 292H128Z" fill="#d9b48f"/><path d="M150 214L216 196 172 292H150Z" fill="#c79d75"/><path d="M116 250Q150 262 184 250L180 264Q150 274 120 264Z" fill="#8c1d45"/>';
+}
+
+// Poskladanie správy
+const F = {type: 'Reštaurácia', web: 'Nie, chcem prvý', need: new Set(['Online objednávky'])};
+const OPT = {
+  type: ['Reštaurácia', 'Nechtové štúdio', 'Barbershop', 'Autoservis', 'Penzión', 'Obchod', 'Iné'],
+  web: ['Nie, chcem prvý', 'Áno, treba ho vylepšiť', 'Áno, ale nedá sa cez neho objednať'],
+  need: ['Online objednávky', 'Rezervácie termínov', 'Cenník alebo menu', 'Fotogaléria', 'Kontaktný formulár', 'Viac jazykov', 'Neviem, poraďte mi']
+};
+function text() {
+  const n = $('#f-name').value.trim(), c = $('#f-contact').value.trim();
+  return `Dobrý deň,\nmám záujem o web.\n\nPodnik: ${n ? n + ' (' + F.type.toLowerCase() + ')' : F.type}\nMám už web: ${F.web}\nPotrebujem: ${[...F.need].join(', ') || 'poradiť'}${c ? '\nKontakt: ' + c : ''}`;
+}
+function form() {
+  for (const k in OPT) $('#f-' + k).innerHTML = OPT[k].map(o => `<button type="button" data-k="${k}" data-o="${o}" aria-pressed="${k === 'need' ? F.need.has(o) : F[k] === o}">${o}</button>`).join('');
+  $('#msg').textContent = text();
+}
+function fType(id) {
+  F.type = DEMOS[id].label;
+  F.need = new Set([id === 'restauracia' ? 'Online objednávky' : id === 'autoservis' ? 'Kontaktný formulár' : 'Rezervácie termínov']);
+  form();
+}
+$('#form').onclick = e => {
+  const b = e.target.closest('[data-k]'); if (!b) return;
+  const {k, o} = b.dataset;
+  if (k === 'need') F.need.has(o) ? F.need.delete(o) : F.need.add(o); else F[k] = o;
+  form(); document.querySelector(`[data-k="${k}"][data-o="${o}"]`).focus();
+};
+$('#form').oninput = () => $('#msg').textContent = text();
+$('#form').onsubmit = async e => {
+  e.preventDefault();
+  if (CONTACT_EMAIL) { location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Záujem o web')}&body=${encodeURIComponent(text())}`; return; }
+  try { await navigator.clipboard.writeText(text()); $('#sent').textContent = 'Skopírované. Vložte ju ako odpoveď na náš e-mail.'; }
+  catch { getSelection().selectAllChildren($('#msg')); $('#sent').textContent = 'Správa je označená, skopírujte ju a pošlite nám.'; }
+};
+if (CONTACT_EMAIL) { $('#send').textContent = 'Poslať e-mailom'; $('#sent').textContent = 'alebo nám napíšte na ' + CONTACT_EMAIL; }
+
+form(); pick('restauracia'); route(true);
+addEventListener('hashchange', () => route());
