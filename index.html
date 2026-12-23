@@ -1,126 +1,132 @@
 <!DOCTYPE html>
-<html lang="sk">
+<html lang="en">
 <head>
 <meta charset="utf-8">
-<title>mlmucontent – weby pre malé podniky</title>
-<meta name="claude:search" content="Predajný web štúdia mlmucontent, ktoré tvorí a upravuje weby pre malé podniky. Návštevník si vyskúša interaktívne ukážky pre reštauráciu, nechtové štúdio, barbershop, autoservis a penzión, vždy z pohľadu zákazníka aj majiteľa. Svetlý, minimalistický vzhľad s veľkou typografiou a makietami telefónov.">
+<title>mlmucontent – websites for small businesses</title>
+<meta name="claude:search" content="Sales website of mlmucontent, a studio that builds and improves websites for small businesses. Visitors try interactive demos for a restaurant, nail salon, barbershop, car repair shop and guesthouse, each from the customer’s and the owner’s side. Light, minimal look with large type and phone mock-ups.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Tvoríme a upravujeme weby pre malé podniky od 20 do 60 €. Vyskúšajte si, ako u vás zákazník objedná a čo pritom uvidíte vy.">
+<meta name="description" content="We build and improve websites for small businesses. You pay only once you’re happy with it. Try how a customer would order from you and what you would see.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Web, cez ktorý si u vás zákazník naozaj objedná">
-<meta property="og:description" content="Vyskúšajte si živú ukážku pre reštauráciu, nechtové štúdio, barbershop, autoservis aj penzión.">
-<meta property="og:locale" content="sk_SK">
+<meta property="og:title" content="A website your customers can actually order from">
+<meta property="og:description" content="Try a live demo for a restaurant, nail salon, barbershop, car repair shop or guesthouse.">
+<meta property="og:locale" content="en_GB">
 <meta name="theme-color" content="#ffffff">
-<link rel="alternate" hreflang="sk" href="index.html">
-<link rel="alternate" hreflang="en" href="en.html">
+<link rel="alternate" hreflang="sk" href="sk.html">
+<link rel="alternate" hreflang="en" href="index.html">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231d1d1f'/%3E%3Cpath d='M7 22V11l5 6 4-6 4 6 5-6v11' fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="css/site.css">
 <link rel="stylesheet" href="css/demo.css">
 </head>
 <body>
-<a class="skip" href="#ukazka">Preskočiť na ukážku</a>
+<a class="skip" href="#ukazka">Skip to the demo</a>
 
 <header class="nav">
   <div class="wrap">
     <a class="logo" href="#top">mlmucontent</a>
-    <nav aria-label="Hlavná navigácia">
-      <a href="#ukazka">Ukážka</a>
-      <a href="#uprava">Úprava webu</a>
-      <a href="#sluzby">Čo robíme</a>
-      <a href="#otazky">Otázky</a>
+    <nav aria-label="Main navigation">
+      <a href="#ukazka">Demo</a>
+      <a href="#uprava">Improve a website</a>
+      <a href="#sluzby">What we do</a>
+      <a href="#otazky">Questions</a>
     </nav>
-    <a class="lang" id="lang" href="en.html" hreflang="en" lang="en" aria-label="English version">EN</a>
-    <a class="btn sm" href="#zaujem">Mám záujem</a>
+    <a class="lang" id="lang" href="sk.html" hreflang="sk" lang="sk" aria-label="Slovenská verzia">SK</a>
+    <a class="btn sm" href="#zaujem">Get in touch</a>
   </div>
 </header>
 
 <main id="top">
 <section class="hero">
   <div class="wrap">
-    <h1>Web, cez ktorý si u&nbsp;vás zákazník naozaj objedná.</h1>
-    <p>Tvoríme weby pre malé podniky. Nové od základu, alebo opravíme ten, ktorý už máte. Od&nbsp;20 do&nbsp;60&nbsp;€.</p>
+    <h1>A website your customers can actually order from.</h1>
+    <p>We make websites for small businesses. Built from scratch, or we fix the one you already have. You pay only once you’re happy with it.</p>
     <div class="cta">
-      <a class="btn" href="#ukazka">Vyskúšať ukážku</a>
-      <a class="link" href="#zaujem">Mám záujem</a>
+      <a class="btn" href="#ukazka">Try the demo</a>
+      <a class="link" href="#zaujem">Get in touch</a>
     </div>
   </div>
-  <div class="lineup" id="lineup" aria-label="Ukážky podľa typu podniku"></div>
+  <div class="lineup" id="lineup" aria-label="Demos by type of business"></div>
 </section>
 
 <section class="demo" id="ukazka">
   <div class="wrap">
-    <h2>Jeden web, dva pohľady.</h2>
-    <p class="lead">Vyberte si typ podniku a objednajte sa ako zákazník. Hneď uvidíte, čo v tej chvíli príde majiteľovi.</p>
-    <div class="types" id="types" role="group" aria-label="Typ podniku"></div>
-    <div class="views" id="views" role="group" aria-label="Pohľad">
-      <button data-view="c" aria-pressed="true">Zákazník</button>
-      <button data-view="o" aria-pressed="false">Majiteľ<i id="dot" hidden></i></button>
+    <h2>One website, two views.</h2>
+    <p class="lead">Pick a type of business and order or book as a customer. You’ll see right away what reaches the owner.</p>
+    <div class="types" id="types" role="group" aria-label="Type of business"></div>
+    <div class="views" id="views" role="group" aria-label="View">
+      <button data-view="c" aria-pressed="true">Customer</button>
+      <button data-view="o" aria-pressed="false">Owner<i id="dot" hidden></i></button>
     </div>
     <div class="stage" id="stage" data-view="c">
       <div class="side cust">
-        <p class="cap"><b>Čo vidí zákazník</b><span>na svojom telefóne</span></p>
+        <p class="cap"><b>What the customer sees</b><span>on their phone</span></p>
         <div class="phone"><div class="isl"></div><div class="scr" id="cust"></div><div class="bar" id="cbar"></div></div>
       </div>
       <div class="side own">
-        <p class="cap"><b>Čo vidíte vy</b><span>na počítači alebo v mobile</span></p>
+        <p class="cap"><b>What you see</b><span>on a computer or phone</span></p>
         <div class="win"><div class="wbar"><i></i><i></i><i></i><span id="wtitle"></span></div><div class="wscr" id="own"></div></div>
       </div>
     </div>
     <div class="under">
       <p id="hint" aria-live="polite"></p>
-      <button class="link" id="reset">Začať odznova</button>
+      <button class="link" id="reset">Start over</button>
     </div>
-    <p class="note">Podniky, mená a objednávky v ukážke sú vymyslené. Nič sa nikam neodosiela.</p>
+    <p class="note">The businesses, names and orders in the demo are made up. Nothing is sent anywhere.</p>
   </div>
 </section>
 
 <section class="fix" id="uprava">
   <div class="wrap">
-    <h2>Web už máte. Len si na ňom nikto nič neobjedná.</h2>
-    <p class="lead">Nemusíte začínať od nuly. Zoberieme to, čo máte, dáme tomu nový vzhľad a pridáme objednávanie. Potiahnite a porovnajte.</p>
+    <h2>You have a website. But nobody can order on it.</h2>
+    <p class="lead">There’s no need to start from zero. We take what you have, give it a new look and add ordering. Drag to compare.</p>
     <div class="ba" id="ba">
       <div class="pg new" aria-hidden="true">
-        <div class="n-nav"><b>Kvety Margaréta</b><span>Kytice</span><span>Svadby</span><span>Kontakt</span><em>Objednať</em></div>
+        <div class="n-nav"><b>Daisy Flowers</b><span>Bouquets</span><span>Weddings</span><span>Contact</span><em>Order</em></div>
         <div class="n-main">
-          <div><strong>Čerstvá kytica, doručená ešte dnes.</strong><p>Vyberte si, zaplaťte a my ju privezieme.</p><em>Vybrať kyticu</em></div>
+          <div><strong>A fresh bouquet, delivered today.</strong><p>Choose, pay and we’ll bring it over.</p><em>Choose a bouquet</em></div>
           <svg viewBox="0 0 300 300" id="bouquet"></svg>
         </div>
-        <div class="n-row"><span>Pivonky<b>24 €</b></span><span>Lúčne kvety<b>18 €</b></span><span>Ruže<b>29 €</b></span></div>
+        <div class="n-row"><span>Peonies<b>$24</b></span><span>Wildflowers<b>$18</b></span><span>Roses<b>$29</b></span></div>
       </div>
       <div class="pg old" aria-hidden="true">
-        <div class="o-h">*** KVETY MARGARÉTA ***</div>
-        <div class="o-n"><u>Úvod</u> | <u>O nás</u> | <u>Fotogaléria</u> | <u>Cenník (PDF)</u> | <u>Kontakt</u></div>
-        <div class="o-b"><h4>Vitajte na našej stránke!</h4><p>Sme predajňa kvetov s dlhoročnou tradíciou. Ponúkame rezané kvety, kytice, vence a iné.</p><p><b>Objednávky prijímame iba telefonicky v pracovných dňoch od 8:00 do 15:00.</b></p><p>Aktuálny cenník si stiahnite <u>TU</u>.</p><p class="o-c">Stránka je optimalizovaná pre rozlíšenie 1024 × 768</p></div>
+        <div class="o-h">*** DAISY FLOWERS ***</div>
+        <div class="o-n"><u>Home</u> | <u>About us</u> | <u>Photo gallery</u> | <u>Price list (PDF)</u> | <u>Contact</u></div>
+        <div class="o-b"><h4>Welcome to our website!</h4><p>We are a flower shop with a long tradition. We offer cut flowers, bouquets, wreaths and more.</p><p><b>Orders are taken by phone only, on working days from 8:00 to 15:00.</b></p><p>Download the current price list <u>HERE</u>.</p><p class="o-c">This site is best viewed at 1024 × 768</p></div>
       </div>
-      <span class="tag l">Predtým</span><span class="tag r">Potom</span>
+      <span class="tag l">Before</span><span class="tag r">After</span>
       <div class="handle" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></div>
-      <input type="range" id="bar" min="0" max="100" value="52" aria-label="Porovnanie starého a nového webu">
+      <input type="range" id="bar" min="0" max="100" value="52" aria-label="Compare the old and new website">
     </div>
   </div>
 </section>
 
 <section class="what" id="sluzby">
   <div class="wrap">
-    <h2>Čo pre vás spravíme.</h2>
+    <h2>What we’ll do for you.</h2>
     <div class="bento">
-      <article class="b1"><div><h3>Nový web od základu</h3><p>Navrhnutý pre váš podnik, s vašimi fotkami, cenami a textami. Texty vám pomôžeme napísať.</p></div><img src="img/rest.jpg" alt="Prestretý stôl v reštaurácii" loading="lazy"></article>
-      <article class="b2"><h3>Rezervácie bez telefonovania</h3><p>Zákazník si vyberie voľný termín sám, aj o jedenástej večer.</p><div class="slots" aria-hidden="true"><span>9:00</span><span class="x">10:00</span><span class="on">11:00</span><span>13:00</span><span class="x">14:00</span><span>15:00</span></div></article>
-      <article class="b3"><h3>Objednávky a donáška</h3><p>Menu, košík a stav objednávky. Vypredané jedlo vypnete jedným ťuknutím.</p><div class="mini" aria-hidden="true"><img src="img/pizza.jpg" alt="" loading="lazy"><span>Pizza Margherita<small>v ponuke</small></span><i class="sw on"></i></div></article>
-      <article class="b4"><h3>Úprava existujúceho webu</h3><p>Nový vzhľad, oprava zobrazenia v mobile, doplnenie objednávok alebo formulára.</p></article>
-      <article class="b5"><h3>Viditeľnosť na Googli</h3><p>Názov, adresa, otváracie hodiny a služby nastavíme tak, aby im vyhľadávač rozumel.</p></article>
-      <article class="b6"><h3>Zmeny po spustení</h3><p>Nové ceny, sezónne menu, dovolenka. Napíšete nám a upravíme to.</p></article>
+      <article class="b1"><div><h3>A new website from scratch</h3><p>Designed for your business, with your photos, prices and texts. We’ll help you write them.</p></div><img src="img/rest.jpg" alt="A set table in a restaurant" loading="lazy"></article>
+      <article class="b2"><h3>Bookings without phone calls</h3><p>Customers pick a free time themselves, even at eleven at night.</p><div class="slots" aria-hidden="true"><span>9:00</span><span class="x">10:00</span><span class="on">11:00</span><span>13:00</span><span class="x">14:00</span><span>15:00</span></div></article>
+      <article class="b3"><h3>Orders and delivery</h3><p>Menu, basket and order status. Switch off a sold-out dish with one tap.</p><div class="mini" aria-hidden="true"><img src="img/pizza.jpg" alt="" loading="lazy"><span>Pizza Margherita<small>available</small></span><i class="sw on"></i></div></article>
+      <article class="b4"><h3>Improving your current website</h3><p>A new look, a proper mobile version, ordering or a contact form added.</p></article>
+      <article class="b5"><h3>Visibility on Google</h3><p>We set up your name, address, opening hours and services so the search engine understands them.</p></article>
+      <article class="b6"><h3>Changes after launch</h3><p>New prices, a seasonal menu, holidays. Write to us and we’ll update it.</p></article>
     </div>
   </div>
 </section>
 
 <section class="price">
   <div class="wrap">
-    <h2>Váš web od 20 do 60&nbsp;€.</h2>
-    <p>Jednoduchá stránka vyjde lacnejšie, web s objednávkami alebo rezerváciami drahšie. Presnú sumu vám povieme ešte pred začiatkom.</p>
+    <h2>Pay only when you’re happy with it.</h2>
+    <p>We build it first and you look at it. If you like it, you pay once. If you don’t, you pay nothing.</p>
+    <div class="plans">
+      <div><h3>Booking form</h3><b>$20</b><span>£17 in the UK</span><p>Added to the website you already have. Requests come to your email.</p></div>
+      <div><h3>One-page website</h3><b>$29</b><span>one-time payment</span><p>What you do, your prices, opening hours and how to reach you.</p></div>
+      <div><h3>Website and booking form</h3><b>$45</b><span>£38 in the UK</span><p>Both together, ready for customers to book from their phone.</p></div>
+    </div>
+    <p class="fine">Want live orders, a calendar or an owner’s view like in the demo? Tell us and we’ll give you the price before we start.</p>
     <ol>
-      <li><h3>Napíšete nám</h3><p>Stačí pár viet o tom, čo robíte a čo vám na webe chýba.</p></li>
-      <li><h3>Dostanete návrh a cenu</h3><p>Uvidíte, ako by váš web vyzeral, a koľko bude stáť.</p></li>
-      <li><h3>Spustíme ho</h3><p>Po vašom schválení web zverejníme a ukážeme vám, ako s ním pracovať.</p></li>
+      <li><h3>You write to us</h3><p>A few sentences about what you do and what your website is missing.</p></li>
+      <li><h3>We build it and show you</h3><p>You see your website before you pay anything, and you know the price in advance.</p></li>
+      <li><h3>You’re happy, you pay, it goes live</h3><p>We put it online and show you how to use it.</p></li>
     </ol>
   </div>
 </section>
@@ -128,40 +134,43 @@
 <section class="want" id="zaujem">
   <div class="wrap">
     <div class="wl">
-      <h2>Poskladajte si svoj web.</h2>
-      <p class="lead">Naklikajte, čo potrebujete, a pošlite nám to. Web stojí od 20 do 60 €.</p>
+      <h2>Put your website together.</h2>
+      <p class="lead">Tap what you need and send it to us. It costs nothing to ask, and you pay only once you’re happy with the result.</p>
     </div>
     <form id="form">
-      <fieldset><legend>Aký máte podnik?</legend><div class="chips" id="f-type"></div></fieldset>
-      <fieldset><legend>Máte už web?</legend><div class="chips" id="f-web"></div></fieldset>
-      <fieldset><legend>Čo by mal vedieť?</legend><div class="chips" id="f-need"></div></fieldset>
+      <fieldset><legend>What is your business?</legend><div class="chips" id="f-type"></div></fieldset>
+      <fieldset><legend>Do you have a website?</legend><div class="chips" id="f-web"></div></fieldset>
+      <fieldset><legend>What should it do?</legend><div class="chips" id="f-need"></div></fieldset>
       <div class="two">
-        <label>Názov podniku<input id="f-name" autocomplete="organization" maxlength="80"></label>
-        <label>Telefón alebo e-mail<input id="f-contact" name="contact" autocomplete="email" maxlength="80" required aria-describedby="sent"></label>
+        <label>Business name<input id="f-name" autocomplete="organization" maxlength="80"></label>
+        <label>Phone or email<input id="f-contact" name="contact" autocomplete="email" maxlength="80" required aria-describedby="sent"></label>
       </div>
       <input class="hp" id="f-honey" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
       <div class="msg"><p id="msg"></p></div>
-      <div class="cta"><button class="btn" id="send" type="submit">Odoslať</button><span id="sent" role="status">Ozveme sa vám na uvedený kontakt.</span></div>
-      <p class="note">Údaje použijeme len na odpoveď. Správu nám doručí služba FormSubmit. Môžete napísať aj priamo na <a href="mailto:mlmucontent@gmail.com">mlmucontent@gmail.com</a>.</p>
+      <div class="cta"><button class="btn" id="send" type="submit">Send</button><span id="sent" role="status">We’ll get back to you at the contact you give.</span></div>
+      <p class="note">We use your details only to reply. The message is delivered by the FormSubmit service. You can also write directly to <a href="mailto:mlmucontent@gmail.com">mlmucontent@gmail.com</a>.</p>
     </form>
   </div>
 </section>
 
 <section class="faq" id="otazky">
   <div class="wrap">
-    <h2>Časté otázky</h2>
+    <h2>Common questions</h2>
     <div>
-      <details><summary>Koľko to bude stáť?</summary><p>Od 20 do 60 €, podľa toho, čo má web vedieť. Jednoduchá stránka stojí menej než web s objednávkami. Presnú cenu poznáte vždy vopred.</p></details>
-      <details><summary>Už web mám. Musím ho zahodiť?</summary><p>Nie. Najprv sa pozrieme, čo sa dá použiť. Často stačí nový vzhľad a doplnenie objednávok či rezervácií. Doména vám zostane.</p></details>
-      <details><summary>Nerozumiem počítačom. Zvládnem to?</summary><p>Áno. Pohľad majiteľa v ukážke vyššie je presne to, s čím by ste pracovali. Prijať objednávku znamená ťuknúť na jedno tlačidlo.</p></details>
-      <details><summary>Nemám fotky ani texty.</summary><p>Texty pripravíme s vami. Fotky stačia aj z dobrého telefónu a poradíme, čo odfotiť. Kým ich nemáte, použijeme voľne dostupné.</p></details>
-      <details><summary>Čo ak môj typ podniku v ukážke nie je?</summary><p>Nevadí. Objednávky, rezervácie, dopyty a pobyty sa dajú prispôsobiť takmer každému, od kvetinárstva po maséra. Napíšte nám, čo robíte.</p></details>
+      <details><summary>How much will it cost?</summary><p>A booking form for your current website is $20 (£17 in the UK), a one-page website is $29, and both together are $45 (£38 in the UK). It’s a one-time payment. For anything bigger, you’ll know the exact price in advance.</p></details>
+      <details><summary>When do I pay?</summary><p>Only once you’ve seen the finished website and you’re happy with it. If you don’t like it, you pay nothing.</p></details>
+      <details><summary>Why is it so cheap?</summary><p>We’re a small team saving up for a bigger project.</p></details>
+      <details><summary>What about the web address?</summary><p>You get a free one ending in .pages.dev. Your own address ending in .com is usually $10 to $20 a year. You pay that to the domain company, not to us, and we’ll help you set it up.</p></details>
+      <details><summary>I already have a website. Do I have to throw it away?</summary><p>No. First we look at what can be kept. Often a new look plus ordering or booking is enough. You keep your domain.</p></details>
+      <details><summary>I’m not good with computers. Will I manage?</summary><p>Yes. In the simplest version, requests just arrive in your email. If you choose an owner’s view like in the demo above, accepting an order means tapping one button.</p></details>
+      <details><summary>I have no photos or texts.</summary><p>We’ll prepare the texts with you. Photos from a good phone are fine, and we’ll advise what to shoot. Until you have them, we use freely available ones.</p></details>
+      <details><summary>What if my type of business isn’t in the demo?</summary><p>No problem. Orders, bookings, requests and stays can be adapted to almost anyone, from a florist to a massage therapist. Tell us what you do.</p></details>
     </div>
   </div>
 </section>
 </main>
 
-<footer><div class="wrap"><b>mlmucontent</b><span>Weby pre malé podniky na Slovensku</span><a href="mailto:mlmucontent@gmail.com">mlmucontent@gmail.com</a><a href="#ukazka">Ukážka</a><a href="#zaujem">Mám záujem</a></div></footer>
+<footer><div class="wrap"><b>mlmucontent</b><span>Websites for small businesses</span><a href="mailto:mlmucontent@gmail.com">mlmucontent@gmail.com</a><a href="#ukazka">Demo</a><a href="#zaujem">Get in touch</a></div></footer>
 
 <div class="toast" id="toast" role="status" hidden><span></span><button></button></div>
 <script src="js/demo.js"></script>

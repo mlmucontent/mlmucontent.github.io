@@ -8,7 +8,7 @@ $('#lineup').innerHTML = ['autoservis', 'nechty', 'restauracia', 'barber', 'penz
   return `<a class="lp" href="#${id}" style="--i:${Math.abs(i - 2)}" aria-label="${t('Ukážka', 'Demo')}: ${d.label}"><span><img src="img/${d.hero}.jpg" alt=""><b>${d.head}</b><small>${d.name}</small><em>${d.cta}</em></span></a>`;
 }).join('');
 
-// Priamy odkaz na odvetvie: …/#nechty alebo …/en#nails (funguje aj ?typ=nechty)
+// Priamy odkaz na odvetvie: …/#nails alebo …/sk.html#nechty (funguje aj ?typ=nechty)
 const ALIAS = {restaurant: 'restauracia', nails: 'nechty', garage: 'autoservis', guesthouse: 'penzion'};
 function route(first) {
   let id = location.hash.slice(1) || (first && new URLSearchParams(location.search).get('typ'));

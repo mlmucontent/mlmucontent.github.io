@@ -2,8 +2,8 @@
 const $ = s => document.querySelector(s);
 const esc = t => String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const EN = document.documentElement.lang === 'en', t = (sk, en) => EN ? en : sk; // jazyk určuje <html lang>
-const eur = n => EN ? '€' + n.toFixed(2) : n.toFixed(2).replace('.', ',') + ' €';
-const eur0 = n => { const x = String(n).replace(/\B(?=(\d{3})+$)/g, t(' ', ',')); return EN ? '€' + x : x + ' €'; };
+const eur = n => EN ? '$' + n.toFixed(2) : n.toFixed(2).replace('.', ',') + ' €';
+const eur0 = n => { const x = String(n).replace(/\B(?=(\d{3})+$)/g, t(' ', ',')); return EN ? '$' + x : x + ' €'; };
 const pl = (n, a, b, c) => n + ' ' + (n === 1 ? a : n > 1 && n < 5 ? b : c);
 const DN = t(['ne','po','ut','st','št','pi','so'], ['Sun','Mon','Tue','Wed','Thu','Fri','Sat']), DL = t(['nedeľa','pondelok','utorok','streda','štvrtok','piatok','sobota'], ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday']);
 const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
