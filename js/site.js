@@ -1,5 +1,6 @@
-// Kam má prísť dopyt. Keď je e-mail vyplnený, tlačidlo otvorí pripravený e-mail; inak správu skopíruje.
-const CONTACT_EMAIL = '';
+// Sem chodia dopyty z formulára. Doručuje ich FormSubmit (formsubmit.co): prvé odoslanie z novej
+// adresy webu treba potvrdiť odkazom, ktorý príde do tejto schránky.
+const CONTACT_EMAIL = 'mlmucontent@gmail.com';
 
 // Telefóny v úvode
 $('#lineup').innerHTML = ['autoservis', 'nechty', 'restauracia', 'barber', 'penzion'].map((id, i) => {
@@ -54,13 +55,30 @@ $('#form').onclick = e => {
   form(); document.querySelector(`[data-k="${k}"][data-o="${o}"]`).focus();
 };
 $('#form').oninput = () => $('#msg').textContent = text();
+let sending = false;
 $('#form').onsubmit = async e => {
   e.preventDefault();
-  if (CONTACT_EMAIL) { location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(t('Záujem o web', 'Website enquiry'))}&body=${encodeURIComponent(text())}`; return; }
-  try { await navigator.clipboard.writeText(text()); $('#sent').textContent = t('Skopírované. Vložte ju ako odpoveď na náš e-mail.', 'Copied. Paste it as a reply to our email.'); }
-  catch { getSelection().selectAllChildren($('#msg')); $('#sent').textContent = t('Správa je označená, skopírujte ju a pošlite nám.', 'The message is selected. Copy it and send it to us.'); }
+  if (sending || $('#f-honey').value) return;
+  const contact = $('#f-contact').value.trim(), out = $('#sent'), send = $('#send');
+  if (contact.length < 5) { out.textContent = t('Doplňte, prosím, telefón alebo e-mail.', 'Please add a phone number or email.'); $('#f-contact').focus(); return; }
+  const subject = t('Záujem o web', 'Website enquiry') + ': ' + ($('#f-name').value.trim() || F.type), message = text();
+  const data = {_subject: subject, _template: 'box', message, contact};
+  if (/^\S+@\S+\.\S+$/.test(contact)) data.email = data._replyto = contact;
+  sending = send.disabled = true; out.textContent = t('Odosielam…', 'Sending…');
+  const stop = new AbortController(), timeout = setTimeout(() => stop.abort(), 15000);
+  try {
+    const r = await fetch('https://formsubmit.co/ajax/' + CONTACT_EMAIL, {method: 'POST', headers: {'Content-Type': 'application/json', Accept: 'application/json'}, body: JSON.stringify(data), signal: stop.signal});
+    if (!r.ok || String((await r.json()).success) !== 'true') throw 0;
+    out.textContent = t('Ďakujeme, správa je odoslaná. Ozveme sa vám.', 'Thank you, your message has been sent. We’ll be in touch.');
+    $('#f-name').value = $('#f-contact').value = ''; form();
+  } catch {
+    const a = document.createElement('a');
+    a.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message)}`;
+    a.textContent = t('Poslať ju e-mailom na ', 'Send it by email to ') + CONTACT_EMAIL;
+    out.replaceChildren(t('Správu sa nepodarilo odoslať. ', 'The message could not be sent. '), a);
+  }
+  clearTimeout(timeout); sending = send.disabled = false;
 };
-if (CONTACT_EMAIL) { $('#send').textContent = t('Poslať e-mailom', 'Send by email'); $('#sent').textContent = t('alebo nám napíšte na ', 'or write to us at ') + CONTACT_EMAIL; }
 
 form(); pick('restauracia'); route(true);
 addEventListener('hashchange', () => route());

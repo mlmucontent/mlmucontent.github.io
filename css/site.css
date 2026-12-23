@@ -102,3 +102,7 @@ footer{background:var(--soft);border-top:1px solid var(--line);padding:26px 0;fo
 .lang{color:#424245;font-size:14px;font-weight:550;min-width:44px;min-height:44px;display:grid;place-items:center;border-radius:99px}.lang:hover{color:#000}
 .nav .lang{margin-right:-18px}
 @media(max-width:760px){.nav .wrap{gap:20px}}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.btn:disabled{opacity:.55;cursor:default}
+form .note{margin-top:-10px}.note a,#sent a{text-decoration:underline}
+@media(max-width:480px){.two label:first-child{margin-bottom:4px}}

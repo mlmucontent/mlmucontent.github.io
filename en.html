@@ -5,7 +5,7 @@
 <title>mlmucontent – websites for small businesses</title>
 <meta name="claude:search" content="Sales website of mlmucontent, a studio that builds and improves websites for small businesses. Visitors try interactive demos for a restaurant, nail salon, barbershop, car repair shop and guesthouse, each from the customer’s and the owner’s side. Light, minimal look with large type and phone mock-ups.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="We build and improve websites for small businesses. Try how a customer would order from you and what you would see.">
+<meta name="description" content="We build and improve websites for small businesses, from €20 to €60. Try how a customer would order from you and what you would see.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="A website your customers can actually order from">
 <meta property="og:description" content="Try a live demo for a restaurant, nail salon, barbershop, car repair shop or guesthouse.">
@@ -38,7 +38,7 @@
 <section class="hero">
   <div class="wrap">
     <h1>A website your customers can actually order from.</h1>
-    <p>We make websites for small businesses. Built from scratch, or we fix the one you already have.</p>
+    <p>We make websites for small businesses. Built from scratch, or we fix the one you already have. From €20 to €60.</p>
     <div class="cta">
       <a class="btn" href="#ukazka">Try the demo</a>
       <a class="link" href="#zaujem">Get in touch</a>
@@ -115,8 +115,8 @@
 
 <section class="price">
   <div class="wrap">
-    <h2>A good website doesn’t have to cost thousands.</h2>
-    <p>We work for small businesses, and our prices reflect that. You get one fixed price before we start.</p>
+    <h2>Your website for €20 to €60.</h2>
+    <p>A simple page costs less, a website with ordering or booking costs more. You’ll know the exact price before we start.</p>
     <ol>
       <li><h3>You write to us</h3><p>A few sentences about what you do and what your website is missing.</p></li>
       <li><h3>You get a design and a price</h3><p>You’ll see how your website would look and what it will cost.</p></li>
@@ -129,7 +129,7 @@
   <div class="wrap">
     <div class="wl">
       <h2>Put your website together.</h2>
-      <p class="lead">Tap what you need. We’ll turn it into a message for you to send us.</p>
+      <p class="lead">Tap what you need and send it to us. A website costs €20 to €60.</p>
     </div>
     <form id="form">
       <fieldset><legend>What is your business?</legend><div class="chips" id="f-type"></div></fieldset>
@@ -137,10 +137,12 @@
       <fieldset><legend>What should it do?</legend><div class="chips" id="f-need"></div></fieldset>
       <div class="two">
         <label>Business name<input id="f-name" autocomplete="organization" maxlength="80"></label>
-        <label>Phone or email<input id="f-contact" autocomplete="email" maxlength="80"></label>
+        <label>Phone or email<input id="f-contact" name="contact" autocomplete="email" maxlength="80" required aria-describedby="sent"></label>
       </div>
+      <input class="hp" id="f-honey" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
       <div class="msg"><p id="msg"></p></div>
-      <div class="cta"><button class="btn" id="send" type="submit">Copy message</button><span id="sent" role="status">Then paste it as a reply to our email.</span></div>
+      <div class="cta"><button class="btn" id="send" type="submit">Send</button><span id="sent" role="status">We’ll get back to you at the contact you give.</span></div>
+      <p class="note">We use your details only to reply. The message is delivered by the FormSubmit service. You can also write directly to <a href="mailto:mlmucontent@gmail.com">mlmucontent@gmail.com</a>.</p>
     </form>
   </div>
 </section>
@@ -149,7 +151,7 @@
   <div class="wrap">
     <h2>Common questions</h2>
     <div>
-      <details><summary>How much will it cost?</summary><p>It depends on what the website should do. A simple page costs less than one with ordering. You always know the price in advance, and we keep it within reach of a small business.</p></details>
+      <details><summary>How much will it cost?</summary><p>From €20 to €60, depending on what the website should do. A simple page costs less than one with ordering. You always know the exact price in advance.</p></details>
       <details><summary>I already have a website. Do I have to throw it away?</summary><p>No. First we look at what can be kept. Often a new look plus ordering or booking is enough. You keep your domain.</p></details>
       <details><summary>I’m not good with computers. Will I manage?</summary><p>Yes. The owner’s view in the demo above is what you would work with. Accepting an order means tapping one button.</p></details>
       <details><summary>I have no photos or texts.</summary><p>We’ll prepare the texts with you. Photos from a good phone are fine, and we’ll advise what to shoot. Until you have them, we use freely available ones.</p></details>
@@ -159,7 +161,7 @@
 </section>
 </main>
 
-<footer><div class="wrap"><b>mlmucontent</b><span>Websites for small businesses</span><a href="#ukazka">Demo</a><a href="#zaujem">Get in touch</a></div></footer>
+<footer><div class="wrap"><b>mlmucontent</b><span>Websites for small businesses</span><a href="mailto:mlmucontent@gmail.com">mlmucontent@gmail.com</a><a href="#ukazka">Demo</a><a href="#zaujem">Get in touch</a></div></footer>
 
 <div class="toast" id="toast" role="status" hidden><span></span><button></button></div>
 <script src="js/demo.js"></script>
