@@ -1,6 +1,7 @@
-// Sem chodia dopyty z formulára. Doručuje ich FormSubmit (formsubmit.co): prvé odoslanie z novej
-// adresy webu treba potvrdiť odkazom, ktorý príde do tejto schránky.
+// Sem chodia dopyty z formulára.
 const CONTACT_EMAIL = 'mlmucontent@gmail.com';
+// Verejný kľúč služby Web3Forms, správy doručuje na CONTACT_EMAIL
+const FORM_KEY = '523f076d-b340-4793-a7b9-44904aa9154f';
 
 // Telefóny v úvode
 $('#lineup').innerHTML = ['autoservis', 'nechty', 'restauracia', 'barber', 'penzion'].map((id, i) => {
@@ -62,26 +63,27 @@ $('#form').onsubmit = async e => {
   const contact = $('#f-contact').value.trim(), out = $('#sent'), send = $('#send');
   if (contact.length < 5) { out.textContent = t('Doplňte, prosím, telefón alebo e-mail.', 'Please add a phone number or email.'); $('#f-contact').focus(); return; }
   const subject = t('Záujem o web', 'Website enquiry') + ': ' + ($('#f-name').value.trim() || F.type), message = text();
-  const data = {_subject: subject, _template: 'box', message, contact};
-  if (/^\S+@\S+\.\S+$/.test(contact)) data.email = data._replyto = contact;
+  const data = {access_key: FORM_KEY, subject, from_name: 'mlmucontent web', message, contact};
+  if (/^\S+@\S+\.\S+$/.test(contact)) data.email = contact;
   sending = send.disabled = true; out.textContent = t('Odosielam…', 'Sending…');
-  // FormSubmit niekedy odpovie až po desiatkach sekúnd a pri zavretí stránky sa správa môže stratiť.
-  // Preto ďakujeme až po skutočnom potvrdení a dovtedy prosíme nechať stránku otvorenú.
+  // Ďakujeme až po skutočnom potvrdení. Keď odpoveď nepríde, správa mohla aj odísť, preto netvrdíme, že zlyhala.
   const mail = label => {
     const a = document.createElement('a');
     a.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message)}`;
     a.textContent = label + CONTACT_EMAIL;
     return a;
   };
-  const stop = new AbortController(), limit = setTimeout(() => stop.abort(), 90000);
-  const slow = setTimeout(() => out.textContent = t('Ešte odosielame, môže to trvať aj minútu. Nechajte, prosím, stránku otvorenú.', 'Still sending, this can take up to a minute. Please keep this page open.'), 6000);
+  const stop = new AbortController(), limit = setTimeout(() => stop.abort(), 30000);
+  const slow = setTimeout(() => out.textContent = t('Ešte odosielame, chvíľu to trvá. Nechajte, prosím, stránku otvorenú.', 'Still sending, this is taking a moment. Please keep this page open.'), 6000);
   try {
-    const r = await fetch('https://formsubmit.co/ajax/' + CONTACT_EMAIL, {method: 'POST', headers: {'Content-Type': 'application/json', Accept: 'application/json'}, body: JSON.stringify(data), signal: stop.signal, keepalive: true});
+    const r = await fetch('https://api.web3forms.com/submit', {method: 'POST', headers: {'Content-Type': 'application/json', Accept: 'application/json'}, body: JSON.stringify(data), signal: stop.signal, keepalive: true});
     if (!r.ok || String((await r.json()).success) !== 'true') throw 0;
     out.textContent = t('Ďakujeme, správa je odoslaná. Ozveme sa vám.', 'Thank you, your message has been sent. We’ll be in touch.');
     $('#f-name').value = $('#f-contact').value = ''; form();
   } catch {
-    out.replaceChildren(t('Správu sa nepodarilo odoslať. ', 'The message could not be sent. '), mail(t('Poslať ju e-mailom na ', 'Send it by email to ')));
+    out.replaceChildren(stop.signal.aborted
+      ? t('Odoslanie sa nám nepodarilo potvrdiť. Pre istotu nám napíšte. ', 'We couldn’t confirm your message was sent. To be safe, please email us. ')
+      : t('Správu sa nepodarilo odoslať. ', 'The message could not be sent. '), mail(t('Poslať ju e-mailom na ', 'Send it by email to ')));
   }
   clearTimeout(limit); clearTimeout(slow); sending = send.disabled = false;
 };
