@@ -65,11 +65,15 @@ $('#form').onsubmit = async e => {
   const data = {_subject: subject, _template: 'box', message, contact};
   if (/^\S+@\S+\.\S+$/.test(contact)) data.email = data._replyto = contact;
   sending = send.disabled = true; out.textContent = t('Odosielam…', 'Sending…');
-  const stop = new AbortController(), timeout = setTimeout(() => stop.abort(), 15000);
+  // FormSubmit niekedy správu doručí, ale odpovie až po desiatkach sekúnd. Požiadavku preto nerušíme, len prestaneme čakať.
+  let wait;
+  const late = new Promise(ok => wait = setTimeout(ok, 12000, 'late'));
   try {
-    const r = await fetch('https://formsubmit.co/ajax/' + CONTACT_EMAIL, {method: 'POST', headers: {'Content-Type': 'application/json', Accept: 'application/json'}, body: JSON.stringify(data), signal: stop.signal});
-    if (!r.ok || String((await r.json()).success) !== 'true') throw 0;
-    out.textContent = t('Ďakujeme, správa je odoslaná. Ozveme sa vám.', 'Thank you, your message has been sent. We’ll be in touch.');
+    const r = await Promise.race([late, fetch('https://formsubmit.co/ajax/' + CONTACT_EMAIL, {method: 'POST', headers: {'Content-Type': 'application/json', Accept: 'application/json'}, body: JSON.stringify(data), keepalive: true})]);
+    if (r !== 'late' && (!r.ok || String((await r.json()).success) !== 'true')) throw 0;
+    out.textContent = r === 'late'
+      ? t('Ďakujeme, správu sme odovzdali na doručenie. Ak sa do dvoch dní neozveme, napíšte nám na ', 'Thank you, your message has been passed on for delivery. If you don’t hear from us within two days, write to ') + CONTACT_EMAIL + '.'
+      : t('Ďakujeme, správa je odoslaná. Ozveme sa vám.', 'Thank you, your message has been sent. We’ll be in touch.');
     $('#f-name').value = $('#f-contact').value = ''; form();
   } catch {
     const a = document.createElement('a');
@@ -77,7 +81,7 @@ $('#form').onsubmit = async e => {
     a.textContent = t('Poslať ju e-mailom na ', 'Send it by email to ') + CONTACT_EMAIL;
     out.replaceChildren(t('Správu sa nepodarilo odoslať. ', 'The message could not be sent. '), a);
   }
-  clearTimeout(timeout); sending = send.disabled = false;
+  clearTimeout(wait); sending = send.disabled = false;
 };
 
 form(); pick('restauracia'); route(true);
