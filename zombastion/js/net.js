@@ -26,17 +26,24 @@ export async function signup(name, password, ref) { const r = await http("/funct
 export async function resetPw(name, code, password) { const r = await http("/functions/v1/account", { action: "reset", name, code, password }); return r.recovery; }
 export async function deleteAccount() { await http("/functions/v1/account", { action: "delete" }, await token()); store(null); }
 /** Vráti { cloud } ak treba, aby si hráč vybral medzi uloženou a miestnou hrou. */
+let hold = false; // počas prihlasovania a výberu hry sa nič neukladá, aby sa neprepísala rozohraná hra
 export async function login(name, password, isNew) {
+  hold = true; let r; try { r = await signIn(name, password, isNew); } catch (e) { if (A && !A.name) store(null); hold = false; throw e; }
+  if (!r.cloud) { hold = false; if (r.fresh) await push(true); } return r;
+}
+/** Hráč si vybral: hra z cloudu alebo z tohto zariadenia. */
+export async function choose(r, cloud) { A.rev = r.rev; store(A); hold = false; if (cloud) replaceState(r.cloud); else await push(true); }
+async function signIn(name, password, isNew) {
   const j = await http("/auth/v1/token?grant_type=password", { email: mail(name), password }); store(session(j, { name, rev: 0 }));
   const me = await rpc("me"); if (me) { A.name = me.name; N.friends = me.friends; store(A); }
-  if (isNew) { await push(true); return {}; }
-  const c = await rpc("load_save"); if (!c) { await push(true); return {}; }
-  A.rev = c.rev; store(A); if (owned() === 0 && S.stats.kills < 50) { replaceState(c.data); return {}; } return { cloud: c.data };
+  if (isNew) return { fresh: 1 };
+  const c = await rpc("load_save"); if (!c) return { fresh: 1 };
+  if (owned() === 0 && S.stats.kills < 50) { A.rev = c.rev; store(A); replaceState(c.data); return {}; } return { cloud: c.data, rev: c.rev };
 }
 export const logout = () => store(null);
 let busy = false, lastPush = 0;
 export async function push(force) {
-  if (!A || busy || (!force && Date.now() - lastPush < 20000)) return; busy = true; lastPush = Date.now();
+  if (!A || busy || hold || (!force && Date.now() - lastPush < 20000)) return; busy = true; lastPush = Date.now();
   try {
     clean(); const r = await rpc("push_save", { p_data: S, p_base: A.rev || 0 });
     if (r.ok) { A.rev = r.rev; try { localStorage.setItem(AK, JSON.stringify(A)); } catch {} N.status = "ok"; }
