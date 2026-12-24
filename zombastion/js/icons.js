@@ -1,0 +1,32 @@
+// Ikony (viewBox 24) a náhľady veží, zombíkov a budov vykreslené z 3D modelov.
+import { THREE, MAT } from "./engine.js";
+import { towerModel, enemyParts, buildingModel } from "./models.js";
+const I = {
+  scrap: '<path fill="#c98a4b" d="M12 2l2 3 3.4-1 .6 3.5L21.500 9 20 12l1.500 3-3.500 1.500-.6 3.500-3.400-1-2 3-2-3-3.400 1-.6-3.500L2.500 15 4 12 2.500 9 6 7.500 6.600 4 10 5z"/><circle cx="12" cy="12" r="3.700" fill="#4a2c14"/>',
+  chips: '<path stroke="#39b7c9" stroke-width="2" d="M8 2v20M12 2v20M16 2v20M2 8h20M2 12h20M2 16h20"/><rect x="5" y="5" width="14" height="14" rx="2" fill="#1f6f80"/><rect x="8.500" y="8.500" width="7" height="7" rx="1" fill="#8ff0ff"/>',
+  cores: '<path fill="#8a2be0" d="M12 1.500l8.500 5v11l-8.500 5-8.500-5v-11z"/><path fill="#d79bff" d="M12 1.500l8.500 5L12 12 3.500 6.500z"/><path fill="#f6e6ff" d="M12 7l3.500 5-3.500 5-3.500-5z"/>',
+  parts: '<path fill="#ffd257" d="M12 2l8.700 5v10L12 22l-8.700-5V7z"/><circle cx="12" cy="12" r="4.200" fill="#5a3d08"/>',
+  heart: '<path fill="#ff5147" d="M12 21S2.500 15 2.500 8.500A5 5 0 0112 6a5 5 0 019.500 2.500C21.500 15 12 21 12 21z"/>',
+  skull: '<path fill="currentColor" d="M12 2C6.500 2 3 5.800 3 10.500c0 3 1.500 5 3.500 6.300V21h3v-2h1.500v2h2v-2h1.500v2h3v-4.200c2-1.300 3.500-3.300 3.500-6.300C21 5.800 17.500 2 12 2zM8.300 13a2.200 2.200 0 110-4.400 2.200 2.200 0 010 4.400zm7.400 0a2.200 2.200 0 110-4.400 2.200 2.200 0 010 4.400z"/>',
+  star: '<path fill="currentColor" d="M12 1.500l3.200 6.700 7.300 1-5.300 5.100 1.300 7.300L12 18l-6.500 3.600 1.300-7.300L1.500 9.200l7.300-1z"/>',
+  lock: '<path fill="currentColor" d="M6 10V8a6 6 0 1112 0v2h1.500v12h-15V10zm3 0h6V8a3 3 0 10-6 0z"/>', clock: '<path fill="currentColor" d="M12 2a10 10 0 100 20 10 10 0 000-20zm1.500 10.600l4 2.300-1.300 2.200-5.200-3V6h2.500z"/>',
+  play: '<path fill="currentColor" d="M6 3l15 9-15 9z"/>', pause: '<path fill="currentColor" d="M5 3h5v18H5zM14 3h5v18h-5z"/>', fast: '<path fill="currentColor" d="M2 4l10 8-10 8zM12 4l10 8-10 8z"/>', close: '<path stroke="currentColor" stroke-width="3.500" stroke-linecap="round" d="M5 5l14 14M19 5L5 19"/>', check: '<path fill="none" stroke="currentColor" stroke-width="4" d="M4 12.500l5.500 5.500L20 6.500"/>',
+  base: '<path fill="currentColor" d="M3 21V9l3-1V4h3v3l3-1 3 1V4h3v4l3 1v12h-6v-6H9v6z"/>', map: '<path fill="currentColor" d="M2 5l6-2.500v16L2 21zM9.500 2.500l5 3v16l-5-3zM16 5.500L22 3v16l-6 2.500z"/>', arm: '<path fill="currentColor" d="M14.500 2.500a6 6 0 00-5 8.500l-7 7L6 21.500l7-7a6 6 0 008.300-7.200L17.500 11 14 10l-1-3.500 3.700-3.800a6 6 0 00-2.200-.2z"/>',
+  tasks: '<path fill="currentColor" d="M4 2h16v20H4zm4 5.500L6.500 9l2 2 4-4L11 5.500 8.500 8zM13 9h5v2h-5zm-5 6l-1.500 1.500 2 2 4-4L11 13l-2.500 2.500zm5 1h5v2h-5z" fill-rule="evenodd"/>', shop: '<path fill="currentColor" d="M3 3h18l1 6a3.300 3.300 0 01-3 3v9H5v-9a3.300 3.300 0 01-3-3zm4 10v5h10v-5z" fill-rule="evenodd"/>', cup: '<path fill="currentColor" d="M6 2h12v2h4v3a5 5 0 01-5 5 6 6 0 01-3.500 2.800V18H17v4H7v-4h3.500v-3.200A6 6 0 017 12a5 5 0 01-5-5V4h4zM4 6v1a3 3 0 002 2.800V6zm16 0h-2v3.800A3 3 0 0020 7z" fill-rule="evenodd"/>',
+  pass: '<path fill="currentColor" d="M12 1.500L21 5v7c0 5-3.500 8.500-9 10.500C6.500 20.500 3 17 3 12V5zm0 5l-1.700 3.600-3.800.5 2.800 2.700-.7 3.900 3.400-1.900 3.400 1.900-.7-3.900 2.800-2.700-3.800-.5z" fill-rule="evenodd"/>',
+  gear: '<path fill="currentColor" d="M10 2h4l.7 3 2.600-1.500 2.800 2.800L18.600 9l3 .7v4.200l-3 .8 1.500 2.600-2.800 2.800-2.600-1.500-.7 3.400h-4l-.8-3.400-2.600 1.500-2.800-2.800 1.500-2.600-3-.8V9.700l3-.7-1.500-2.700 2.800-2.800L9.300 5zm2 6.500a3.500 3.500 0 100 7 3.500 3.500 0 000-7z" fill-rule="evenodd"/>', user: '<circle cx="12" cy="7" r="5" fill="currentColor"/><path fill="currentColor" d="M2.500 22c0-6 4-9 9.500-9s9.500 3 9.500 9z"/>', up: '<path fill="currentColor" d="M12 2l10 11h-6v9H8v-9H2z"/>',
+  radio: '<path fill="currentColor" d="M4 8L17 2l.8 1.800L10 8h11v13H3V8zm4 4a3.500 3.500 0 100 7 3.500 3.500 0 000-7zm6 0v2h5v-2zm0 4v2h5v-2z" fill-rule="evenodd"/>', sell: '<path fill="currentColor" d="M9 2h6l1 3h5v3H3V5h5zM5 10h14l-1.200 12H6.200z"/>', aim: '<path fill="none" stroke="currentColor" stroke-width="2.500" d="M12 1v7M12 16v7M1 12h7M16 12h7"/><circle cx="12" cy="12" r="7" fill="none" stroke="currentColor" stroke-width="2.500"/>',
+  strike: '<path fill="currentColor" d="M12 1l2 7 8 5v2.500l-8-2V19l3 2v1.500L12 21l-5 1.500V21l3-2v-5.500l-8 2V13l8-5z"/>', freeze: '<path stroke="currentColor" stroke-width="2.600" fill="none" d="M12 1v22M2.500 6.500l19 11M21.500 6.500l-19 11M8.500 3l3.500 3 3.500-3M8.500 21l3.500-3 3.500 3"/>', rage: '<path fill="currentColor" d="M14 1L4 14h6.500L8 23l12-14h-7z"/>',
+};
+export const ico = (k, s = 22, c = "") => `<svg class="ico ${c}" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" aria-hidden="true">${I[k] || ""}</svg>`;
+export const zombie = (k) => { const g = new THREE.Group(), P = enemyParts(k); for (const n in P) { const m = new THREE.Mesh(P[n].geo, MAT); m.position.set(...P[n].j); if (n.startsWith("arm") && k !== "crow" && k !== "crawler") m.rotation.z = 1.15; if (n === "legL") m.rotation.z = .4; if (n === "legR") m.rotation.z = -.35; g.add(m); } return g; };
+let R, T = {}, skinNow;
+/** Náhľad ako data URL: thumb("t","gun",3) | ("e","brute") | ("b","hq",4) */
+export function thumb(kind, k, lv = 1, spec = -1, skin = "std") {
+  const id = [kind, k, lv, spec, skin].join(); if (T[id]) return T[id];
+  if (!R) { R = new THREE.WebGLRenderer({ alpha: true, antialias: true, preserveDrawingBuffer: true }); R.setSize(160, 160, false); R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = 1.35; }
+  const s = new THREE.Scene(), o = kind === "t" ? towerModel(k, lv, spec, skin).root : kind === "e" ? zombie(k) : buildingModel(k, Math.max(1, lv), skin).root; s.add(o, new THREE.HemisphereLight(0xdfe8ff, 0x6b5a48, 2)); const d = new THREE.DirectionalLight(0xffe2b8, 3.6); d.position.set(3, 5, 4); s.add(d);
+  o.rotation.y = kind === "e" ? -.75 : kind === "t" ? -.55 : -.5; o.updateMatrixWorld(true); const b = new THREE.Box3().setFromObject(o), c = b.getCenter(new THREE.Vector3()), r = b.getSize(new THREE.Vector3()).length() / 2, cam = new THREE.PerspectiveCamera(28, 1, .1, 50); cam.position.set(c.x, c.y + r * 1.5, c.z + r * 3.35); cam.lookAt(c); R.render(s, cam);
+  T[id] = R.domElement.toDataURL("image/webp", .9); s.traverse((m) => m.geometry?.dispose()); return T[id];
+}
+export function thumbsDone() { if (R) { R.dispose(); R.forceContextLoss(); R = null; } }
