@@ -101,6 +101,16 @@ if(cv){
   const ro=new ResizeObserver(size);ro.observe(cv);
 }
 
+/* galéria */
+document.querySelectorAll('.arr button').forEach(b=>b.onclick=()=>{const g=$(b.dataset.for);g.scrollBy({left:b.dataset.s*g.clientWidth*.7,behavior:calm?'auto':'smooth'})});
+const ph=[...document.querySelectorAll('.ph')];
+if(ph.length&&window.HTMLDialogElement){
+  const d=document.createElement('dialog');d.id='lb';d.setAttribute('aria-label','Fotka zo zákazky');d.innerHTML='<img alt=""><p></p><button class="btn" type="button">Zavrieť</button>';document.body.append(d);
+  let i=0;const show=n=>{i=(n+ph.length)%ph.length;const s=ph[i].querySelector('img'),t=d.querySelector('img');t.src=ph[i].href;t.alt=s.alt;d.querySelector('p').textContent=s.alt};
+  ph.forEach((a,n)=>a.addEventListener('click',e=>{e.preventDefault();show(n);d.showModal()}));
+  d.addEventListener('click',e=>{if(e.target===d||e.target.closest('button'))d.close()});d.addEventListener('keydown',e=>{if(e.key==='ArrowRight')show(i+1);if(e.key==='ArrowLeft')show(i-1)});
+}
+
 /* formulár */
 const fm=$('dopyt');
 if(fm){
